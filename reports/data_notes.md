@@ -1,0 +1,14 @@
+# Data quality notes
+
+- Date range 2013-01-01 to 2015-07-31, no missing calendar days.
+- 180 stores have no records between 2014-07-01 and 2014-12-31
+  (reason not stated in the dataset). Checked: stores in this group
+  differ in mix (more store type d, assortment a) but H1 2014 sales
+  per store are only ~4% lower. Effect on the chain average is ~0.7%,
+  so all stores are kept; a balanced-panel run is used as robustness check.
+- Open=0 days and days with fewer than 500 open stores (Sundays,
+  major holidays) are excluded from the target series.
+- Naive promo uplift (+26%) is confounded by weekday. Controlled uplift
+  by weekday: Mon +57%, Tue +44%, Wed +37%, Thu +33%, Fri +23%.
+- Promos run in a fixed 14-day cycle (5 weekdays on, 9 days off), so
+  the promo calendar is known in advance.
