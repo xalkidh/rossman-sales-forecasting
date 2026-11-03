@@ -18,7 +18,7 @@
 - Several kept days (e.g. 1 Nov, 31 Oct, 6 Jan) are regional holidays with
   partial store closures (540-810 stores open). The open share is used to
   flag or exclude them, since the average comes from a non-random subset.
-  - Target series: 781 of 942 days. Excluded: 134 Sundays and 27 holidays
+  - Target series: 772 of 942 days. Excluded: 134 Sundays and 27 holidays
   with almost all stores closed (3 of them, ~430 stores open, look like
   regional holidays and are excluded because the open subset is not
   representative).
@@ -27,3 +27,16 @@
   proximity features (day before / after a closure) instead.
 - School holidays are used as the share of open stores affected, since
   they differ by federal state.
+  - Partial closures: 9 kept days had 49-93% of stores open (15 Aug, 31 Oct,
+  1 Nov, 6 Jan, 20 Nov 2013 and 19 Nov 2014). They recur on the same dates
+  each year, so they are most likely regional public holidays (not stated
+  in the dataset). They are excluded because the average would come from a
+  non-random subset of stores. Two of them carry no state_holiday flag, so
+  the open share is a better criterion than the flag.
+- The promo pattern alternates weekly (promo week / no-promo week) with 13
+  phase breaks in ~134 weeks. Within a week promo is all-or-nothing. Some
+  breaks coincide with Easter 2013 and New Year weeks, others have no
+  obvious cause.
+- test.csv contains the promo calendar for 2015-08-01 to 2015-09-17 (48
+  days), which is the forecast horizon. It has no sales, so the final
+  forecast cannot be validated and backtesting is the evidence of quality.
