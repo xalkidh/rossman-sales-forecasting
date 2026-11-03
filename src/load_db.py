@@ -50,6 +50,7 @@ SELECT * FROM sales WHERE open = 1 AND sales > 0;
 CREATE VIEW v_daily_total AS
 SELECT date,
        SUM(sales)   AS total_sales,
+       COUNT(*)     AS stores_open,
        SUM(promo)   AS stores_on_promo,
        MAX(CASE WHEN state_holiday <> '0' THEN 1 ELSE 0 END) AS state_holiday,
        MAX(school_holiday) AS school_holiday
