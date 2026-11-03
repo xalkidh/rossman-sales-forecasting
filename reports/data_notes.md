@@ -12,3 +12,12 @@
   by weekday: Mon +57%, Tue +44%, Wed +37%, Thu +33%, Fri +23%.
 - Promos run in a fixed 14-day cycle (5 weekdays on, 9 days off), so
   the promo calendar is known in advance.
+  - Target series: 781 of 942 days. Excluded: 134 Sundays and 27 holidays
+  with almost all stores closed (3 of them, ~430 stores open, look like
+  regional holidays and are excluded because the open subset is not
+  representative).
+- Only 7 holiday-flagged days remain in the target series, too few to
+  estimate a holiday effect directly. Holidays are handled through
+  proximity features (day before / after a closure) instead.
+- School holidays are used as the share of open stores affected, since
+  they differ by federal state.
