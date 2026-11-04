@@ -43,3 +43,19 @@ def sarimax_forecast(train, test, kind="promo", order=(1, 0, 1)):
         res = model.fit(disp=False, maxiter=200)
     fc = res.get_forecast(steps=len(test), exog=X.loc[test.index])
     return np.exp(fc.predicted_mean.to_numpy())
+
+def sarimax_interval(train, test, kind="promo_dow", order=(1, 0, 1), alpha=0.2):
+    """Like sarimax_forecast, but also returns the (1 - alpha) prediction interval.
+    Returns (pred, lower, upper), all back-transformed from log."""
+    X = make_features(pd.concat([train, test]), kind)
+    y = np.log(train["y"])
+    model = SARIMAX(y, exog=X.loc[train.index], order=order, trend="n",
+                    enforce_stationarity=False, enforce_invertibility=False)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        res = model.fit(disp=False, maxiter=200)
+    fc = res.get_forecast(steps=len(test), exog=X.loc[test.index])
+    ci = fc.conf_int(alpha=alpha)
+    return (np.exp(fc.predicted_mean.to_numpy()),
+            np.exp(ci.iloc[:, 0].to_numpy()),
+            np.exp(ci.iloc[:, 1].to_numpy()))
