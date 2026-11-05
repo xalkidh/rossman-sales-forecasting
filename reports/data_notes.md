@@ -40,3 +40,17 @@
 - test.csv contains the promo calendar for 2015-08-01 to 2015-09-17 (48
   days), which is the forecast horizon. It has no sales, so the final
   forecast cannot be validated and backtesting is the evidence of quality.
+  - Robustness check: the final model re-run on the 935 stores with complete
+  history (balanced panel) gives MAPE 6.26% vs 6.15% and 80%-interval coverage
+  0.85 vs 0.86 (max fold difference 0.38 pp). The two series differ in one
+  modelled day (2013-08-15, a regional holiday that passes the open-share
+  threshold only in the balanced panel). All 1,115 stores are kept.
+  - test.csv covers only 856 of the 1,115 stores. Their sales per open
+  store-day are 1.2% below the all-store average, so the forecast is
+  multiplied by a scale factor of 0.9876. Store 622 has 11 missing Open
+  values (assumed open). 2015-08-15 is a partial closure (702 of 856
+  stores open) and is excluded from totals. Sundays (27 stores open) are
+  not forecast.
+- Trend check: Jan-Jul 2015 sales per store are about 2% above the same
+  period of 2014 (cells from -1.9% to +5.3%). The model has no trend term,
+  so the forecast may be slightly low.
